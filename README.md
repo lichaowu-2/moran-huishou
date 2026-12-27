@@ -108,7 +108,7 @@ It takes effect with your next message, in every project. You can also hand this
 
 **This uses more quota.** In our small test it checked after each of two small tasks, and left a quick question in between alone. The session decides what counts as a piece of work, so it may check more than you'd like, or miss one. If you don't want a check this time, just say so.
 
-**Automatic mode starts out the way we run it:** the clone uses the cheaper Sonnet at medium effort, and checks come in batches. To change that, set `model` or `effort`; whatever you set wins. See [Settings](#settings).
+**Automatic mode starts out the way we run it:** the clone uses the cheaper Sonnet at medium effort. To change that, set `model` or `effort`; whatever you set wins. See [Settings](#settings).
 
 ## Why not just…
 
