@@ -1,0 +1,11 @@
+{
+  "name": "moran-huishou",
+  "owner": { "name": "LICHAOWU" },
+  "plugins": [
+    {
+      "name": "moran-huishou",
+      "source": "./",
+      "description": "A clone from the starting line that catches what your session got wrong."
+    }
+  ]
+}

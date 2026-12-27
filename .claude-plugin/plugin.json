@@ -1,0 +1,8 @@
+{
+  "name": "moran-huishou",
+  "version": "4.2.0",
+  "description": "Fork a clone of your session before the work starts. After you finish, it redoes the task from the user's own words while your session checks its own work, and the findings are merged.",
+  "author": { "name": "LICHAOWU" },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": ["review", "verification", "self-check", "fork"]
+}
