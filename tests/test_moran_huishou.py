@@ -554,7 +554,7 @@ class Together(unittest.TestCase):
                         "    while not os.path.exists(%r) and time.time() < end: time.sleep(0.05)\n"
                         "print(json.dumps({'session_id': 'forked', 'result': 'HERS'}))\n" % (str(got), str(go)), encoding="utf-8")
         if os.name == "nt":
-            (folder / "claude.cmd").write_text('@"%s" "%s" %%*\r\n' % (sys.executable, fake), encoding="mbcs", newline="")
+            (folder / "claude.cmd").write_bytes(('@"%s" "%s" %%*\r\n' % (sys.executable, fake)).encode("mbcs"))
         else:
             (folder / "claude").write_text('#!/bin/sh\nexec "%s" "%s" "$@"\n' % (sys.executable, fake), encoding="utf-8")
             (folder / "claude").chmod(0o755)
@@ -719,7 +719,7 @@ class NpmCommand(unittest.TestCase):
                         "guard = json.load(open(a[a.index('--settings') + 1], encoding='utf-8'))\n"
                         "ok = guard['hooks']['PreToolUse'][0]['matcher'] == 'Write|Edit|NotebookEdit' and sys.stdin.read()\n"
                         "print(json.dumps({'session_id': 'forked', 'result': 'ok', 'is_error': not ok}))\n", encoding="utf-8")
-        (folder / "claude.cmd").write_text('@"%s" "%s" %%*\r\n' % (sys.executable, fake), encoding="mbcs", newline="")
+        (folder / "claude.cmd").write_bytes(('@"%s" "%s" %%*\r\n' % (sys.executable, fake)).encode("mbcs"))
         t = TMP / "claude" / "projects" / "p4" / "s4.jsonl"
         t.parent.mkdir(parents=True)
         t.write_text(json.dumps(user("do it")) + "\n", encoding="utf-8")
@@ -736,7 +736,7 @@ class NpmCommand(unittest.TestCase):
 
     def test_timeout_ends_the_real_process(self):
         slow = TMP / "slow.cmd"
-        slow.write_text('@"%s" -c "import time; time.sleep(8)"\r\n' % sys.executable, encoding="mbcs", newline="")
+        slow.write_bytes(('@"%s" -c "import time; time.sleep(8)"\r\n' % sys.executable).encode("mbcs"))
         begin = time.monotonic()
         with self.assertRaises(subprocess.TimeoutExpired):
             mh.run_claude([str(slow)], "", 0.5)
@@ -744,7 +744,7 @@ class NpmCommand(unittest.TestCase):
 
     def test_a_process_that_cannot_be_ended_does_not_hold_us(self):
         slow, real, err = TMP / "stuck.cmd", subprocess.run, io.StringIO()
-        slow.write_text('@"%s" -c "import time; time.sleep(12)"\r\n' % sys.executable, encoding="mbcs", newline="")
+        slow.write_bytes(('@"%s" -c "import time; time.sleep(12)"\r\n' % sys.executable).encode("mbcs"))
 
         def refused(cmd, **kw):
             return real([sys.executable, "-c", "raise SystemExit(1)"], **kw)
