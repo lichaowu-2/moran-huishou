@@ -2,7 +2,7 @@
 
 **Your AI says it's done. Have a clone of it do the job again, and look at where the two disagree.**
 
-Claude Code plugin · v4.2 · free for noncommercial use · [Try it](#try-it) · [中文](README.zh.md) · [Setup guide for your AI agent](AGENTS.md)
+Claude Code plugin · needs Claude Code and Python 3.9+ (nothing else to install) · v4.2 · free for noncommercial use · [Try it](#try-it) · [中文](README.zh.md) · [Setup guide for your AI agent](AGENTS.md)
 
 > **It's manual out of the box.** In our own studio we run it automatically, but that burns extra quota. So a fresh install does nothing until you type a command, and you can [switch it to automatic](#run-it-automatically) when you want to.
 
