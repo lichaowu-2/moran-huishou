@@ -1,6 +1,8 @@
 # moran-huishou (蓦然回首)
 
-**Your AI says it's done. Have a clone of it do the job again, and look at where the two disagree.**
+**This plugin helps your agent catch its own mistakes and deviations by automatically detecting part of its second-order cognitive blind spots, a.k.a. "not knowing that one does not know".**
+
+Your AI says it's done. Have a clone of it do the job again, and look at where the two disagree.
 
 Claude Code plugin · needs Claude Code and Python 3.9+ (nothing else to install) · v4.2 · free for noncommercial use · [Try it](#try-it) · [中文](README.zh.md) · [Setup guide for your AI agent](AGENTS.md)
 
